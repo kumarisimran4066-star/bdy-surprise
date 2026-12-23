@@ -1,0 +1,319 @@
+/* =====================================================================
+   BIRTHDAY SCRAPBOOK — ANIMATIONS & MOTION
+   Gentle, organic, tactile motion with reduced-motion accessibility
+   ===================================================================== */
+
+/* Loader */
+.loader-seal {
+  animation: gentlePulse 2.2s ease-in-out infinite;
+}
+
+.loader-dots span {
+  animation: loaderBounce 1.1s ease-in-out infinite;
+}
+.loader-dots span:nth-child(2) { animation-delay: 0.16s; }
+.loader-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+@keyframes loaderBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-7px); opacity: 1; }
+}
+
+/* Welcome Screen Entrance & Floating Motifs */
+.welcome-paper-card {
+  animation: cardFloatIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardFloatIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96) rotate(-0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.floating-motif {
+  animation: driftUp linear infinite;
+}
+
+@keyframes driftUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) translateX(0) rotate(0deg) scale(0.8);
+  }
+  15% {
+    opacity: var(--motif-opacity, 0.72);
+  }
+  50% {
+    transform: translateY(-48vh) translateX(var(--sway, 22px)) rotate(14deg) scale(1);
+  }
+  85% {
+    opacity: var(--motif-opacity, 0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-102vh) translateX(calc(var(--sway, 22px) * -0.7)) rotate(-16deg) scale(0.9);
+  }
+}
+
+/* Sparkle twinkle */
+.sparkle-glyph,
+.sticker-star {
+  display: inline-block;
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.sticker-flower {
+  animation: gentleSway 5.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.18) rotate(8deg); }
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+
+/* Candle Flames Flicker */
+.flame-outer {
+  animation: flameFlicker 1.35s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+.flame-halo {
+  animation: haloPulse 1.8s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(1, 1) rotate(-2deg);
+  }
+  30% {
+    transform: scale(0.95, 1.07) rotate(2deg);
+  }
+  65% {
+    transform: scale(1.04, 0.96) rotate(-1.5deg);
+  }
+  100% {
+    transform: scale(0.97, 1.09) rotate(2.5deg);
+  }
+}
+
+@keyframes haloPulse {
+  0% { transform: scale(0.92); opacity: 0.65; }
+  100% { transform: scale(1.18); opacity: 1; }
+}
+
+/* Blown-out Candle Smoke Rise */
+.candle.is-blowing .smoke-puff {
+  animation: smokeRise 1.5s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.85;
+    transform: translateY(0) translateX(0) scale(0.7);
+  }
+  40% {
+    opacity: 0.6;
+    transform: translateY(-20px) translateX(-7px) scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-56px) translateX(9px) scale(2.4);
+  }
+}
+
+/* Wish Card Reveal */
+.wish-reveal-card.is-entering {
+  animation: wishBloom 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes wishBloom {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Polaroid & Sticky Note Entrance */
+.polaroid-card.is-new,
+.sticky-note.is-new {
+  animation: scrapPopIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes scrapPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--tilt, var(--note-tilt, 0deg)));
+  }
+}
+
+.polaroid-card.is-removing,
+.sticky-note.is-removing {
+  animation: scrapFadeOut 0.28s ease forwards;
+}
+
+@keyframes scrapFadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.84) translateY(10px);
+  }
+}
+
+/* Vinyl Disc Spin when music is playing */
+.vinyl-disc.is-spinning {
+  animation: spinSlow 4.2s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Wax seal subtle heartbeat on closed envelope */
+.envelope-scene:not(.is-open) .envelope-wax-seal {
+  animation: sealGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes sealGlow {
+  0%, 100% { box-shadow: 0 6px 14px rgba(130, 74, 88, 0.34), inset 0 2px 6px rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 8px 22px rgba(206, 128, 146, 0.56), 0 0 0 6px rgba(243, 207, 214, 0.32), inset 0 2px 6px rgba(255, 255, 255, 0.4); }
+}
+
+/* Letter Paper Reveal */
+.letter-paper.is-opening {
+  animation: letterUnfold 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes letterUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Rising Hearts inside Letter Section */
+.rising-heart {
+  animation: heartFloatUp var(--dur, 3.6s) ease-out forwards;
+}
+
+@keyframes heartFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) scale(0.55) rotate(-8deg);
+  }
+  18% {
+    opacity: 0.92;
+  }
+  60% {
+    transform: translateY(-190px) translateX(var(--hx, 18px)) scale(1.05) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-330px) translateX(calc(var(--hx, 18px) * -0.6)) scale(0.8) rotate(-12deg);
+  }
+}
+
+/* Scroll Reveal */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal Pop */
+.modal-backdrop:not([hidden]) .paper-modal,
+.modal-backdrop:not([hidden]) .lightbox-figure {
+  animation: modalEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Toast */
+.toast {
+  animation: toastIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toast.is-leaving {
+  animation: toastOut 0.25s ease forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(24px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes toastOut {
+  to { opacity: 0; transform: translateX(24px) scale(0.95); }
+}
+
+/* Slideshow Progress */
+.slideshow-progress-fill.is-running {
+  animation: slideProgress var(--slide-ms, 3800ms) linear forwards;
+}
+
+@keyframes slideProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .floating-motif,
+  .sparkle-glyph,
+  .sticker-star,
+  .sticker-flower,
+  .flame-outer,
+  .flame-halo,
+  .vinyl-disc.is-spinning,
+  .envelope-wax-seal,
+  .loader-seal,
+  .loader-dots span {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

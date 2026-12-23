@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Surprise For Someone Special</title>
+  <meta name="description" content="A handmade pastel scrapbook birthday surprise filled with wishes, memories, photographs, notes, music, and a heartfelt letter.">
+
+  <!-- Google Fonts: Editorial Serif + Handwritten Scrapbook + Clean Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./animations.css">
+</head>
+<body class="is-loading is-welcome-active">
+
+  <!-- Full-screen Confetti & Sparkle Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Desktop Cursor (activated strictly on fine-pointer hover devices) -->
+  <div id="customCursorDot" class="custom-cursor-dot" aria-hidden="true"></div>
+  <div id="customCursorRing" class="custom-cursor-ring" aria-hidden="true"></div>
+
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen" role="status" aria-live="polite" aria-label="Preparing your scrapbook">
+    <div class="loader-card">
+      <div class="loader-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44">
+          <path d="M32 52C32 52 11 39 11 23.5C11 16.6 16.6 11 23.5 11C27.5 11 30.8 13.1 32 16C33.2 13.1 36.5 11 40.5 11C47.4 11 53 16.6 53 23.5C53 39 32 52 32 52Z" fill="#fdf8f0" opacity="0.92"/>
+        </svg>
+      </div>
+      <p class="loader-text">Gathering little memories…</p>
+      <div class="loader-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       1. WELCOME SCREEN
+       ================================================================= -->
+  <section id="welcomeScreen" class="welcome-screen" aria-label="Welcome surprise screen">
+    <div id="welcomeAmbience" class="welcome-ambience" aria-hidden="true"></div>
+
+    <div class="welcome-paper-card">
+      <span class="washi-tape washi-pink washi-top-left" aria-hidden="true"></span>
+      <span class="washi-tape washi-sage washi-top-right" aria-hidden="true"></span>
+      <span class="washi-tape washi-lavender washi-bottom-right" aria-hidden="true"></span>
+
+      <!-- Pressed Botanical Decor -->
+      <svg class="welcome-botanical botanical-left" viewBox="0 0 120 180" aria-hidden="true">
+        <path d="M62 172 C56 125, 58 75, 42 18" stroke="#8fa68b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="38" cy="48" rx="18" ry="8" transform="rotate(-35 38 48)" fill="#d2dfd0" opacity="0.88"/>
+        <ellipse cx="62" cy="68" rx="19" ry="8" transform="rotate(32 62 68)" fill="#c3d5c0" opacity="0.85"/>
+        <ellipse cx="38" cy="96" rx="20" ry="9" transform="rotate(-28 38 96)" fill="#d9e5d7" opacity="0.88"/>
+        <ellipse cx="68" cy="116" rx="18" ry="8" transform="rotate(28 68 116)" fill="#cbd9c8" opacity="0.85"/>
+        <circle cx="42" cy="18" r="10" fill="#f3cfd6" opacity="0.9"/>
+        <circle cx="33" cy="24" r="7" fill="#f7dcc8" opacity="0.9"/>
+        <circle cx="51" cy="23" r="7" fill="#ddd5ec" opacity="0.9"/>
+        <circle cx="42" cy="22" r="4" fill="#fdf8f0"/>
+      </svg>
+
+      <svg class="welcome-botanical botanical-right" viewBox="0 0 120 180" aria-hidden="true">
+        <path d="M58 172 C64 126, 62 74, 78 20" stroke="#8fa68b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="80" cy="52" rx="18" ry="8" transform="rotate(35 80 52)" fill="#d2dfd0" opacity="0.88"/>
+        <ellipse cx="56" cy="74" rx="19" ry="8" transform="rotate(-30 56 74)" fill="#c3d5c0" opacity="0.85"/>
+        <ellipse cx="82" cy="100" rx="20" ry="9" transform="rotate(28 82 100)" fill="#d9e5d7" opacity="0.88"/>
+        <ellipse cx="54" cy="122" rx="18" ry="8" transform="rotate(-28 54 122)" fill="#cbd9c8" opacity="0.85"/>
+        <circle cx="78" cy="20" r="10" fill="#ddd5ec" opacity="0.9"/>
+        <circle cx="69" cy="26" r="7" fill="#f3cfd6" opacity="0.9"/>
+        <circle cx="87" cy="25" r="7" fill="#f7dcc8" opacity="0.9"/>
+        <circle cx="78" cy="24" r="4" fill="#fdf8f0"/>
+      </svg>
+
+      <div class="welcome-postmark" aria-hidden="true">
+        <span>HANDMADE</span>
+        <strong>DEC 2026</strong>
+        <span>WITH LOVE</span>
+      </div>
+
+      <p class="welcome-eyebrow">
+        <span class="sparkle-glyph" aria-hidden="true">✦</span>
+        Birthday Scrapbook Edition
+        <span class="sparkle-glyph" aria-hidden="true">✦</span>
+      </p>
+
+      <h1 class="welcome-title">A Little Surprise For Someone Special</h1>
+
+      <p class="welcome-subtitle">
+        I put together a tiny corner of the internet filled with our favorite moments,
+        little notes, a wish just for you, and a letter from the heart.
+      </p>
+
+      <button type="button" id="openSurpriseBtn" class="btn btn-primary btn-welcome">
+        <span class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/>
+            <path d="M4 7h16v5H4z"/>
+            <path d="M12 22V7"/>
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+          </svg>
+        </span>
+        <span>Open Your Surprise</span>
+      </button>
+
+      <p class="welcome-hint">Best enjoyed with your favorite song playing below ♪</p>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       MAIN SCRAPBOOK APPLICATION
+       ================================================================= -->
+  <div id="mainApp" class="main-app" aria-hidden="true">
+
+    <!-- Sticky Navigation Bar -->
+    <header id="siteHeader" class="site-header">
+      <div class="nav-inner">
+        <a href="#cakeSection" class="nav-brand" id="navBrand" aria-label="Birthday Scrapbook Home">
+          <span class="brand-heart" aria-hidden="true">♥</span>
+          <span class="brand-text">Our Little Scrapbook</span>
+        </a>
+
+        <nav id="primaryNav" class="primary-nav" aria-label="Scrapbook sections">
+          <a href="#cakeSection" class="nav-link is-active" data-section="cakeSection">Wish Cake</a>
+          <a href="#gallerySection" class="nav-link" data-section="gallerySection">Gallery</a>
+          <a href="#notesSection" class="nav-link" data-section="notesSection">Little Notes</a>
+          <a href="#memorySection" class="nav-link" data-section="memorySection">Memory Lane</a>
+          <a href="#letterSection" class="nav-link" data-section="letterSection">Final Letter</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="previewModeBtn" class="icon-pill-btn" aria-pressed="false" title="Toggle read-only gift preview mode">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span class="btn-label">Preview</span>
+          </button>
+
+          <button type="button" id="reopenWelcomeBtn" class="icon-pill-btn icon-only-sm" title="Return to welcome screen" aria-label="Return to welcome screen">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+            </svg>
+          </button>
+
+          <button type="button" id="resetAllBtn" class="icon-pill-btn icon-only-sm danger-soft edit-only" title="Reset scrapbook to default" aria-label="Reset scrapbook to default">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Exit Preview Pill (visible only in Preview Mode) -->
+    <div id="previewBanner" class="preview-banner" hidden>
+      <span>Gift Preview Mode — Reading View</span>
+      <button type="button" id="exitPreviewBtn" class="preview-exit-btn">Exit Preview</button>
+    </div>
+
+    <main id="mainContent" class="main-content">
+
+      <!-- Subtle Editable Scrapbook Banner -->
+      <div class="journal-intro reveal-on-scroll">
+        <div class="stamp-tag">Chapter 01 • Make a Wish</div>
+        <h2 class="journal-heading">
+          Happy Birthday,
+          <span id="recipientName" class="editable-inline" contenteditable="true" spellcheck="false" data-placeholder="Bestie" aria-label="Recipient name">My Bestie</span>
+          <span class="heading-doodle" aria-hidden="true">♡</span>
+        </h2>
+        <p id="journalSubheading" class="journal-sub editable-inline" contenteditable="true" spellcheck="true" data-placeholder="Write a sweet dedication line..." aria-label="Birthday dedication subtitle">
+          Celebrating your laughter, your kindness, and every unforgettable page we have written together.
+        </p>
+      </div>
+
+      <!-- =============================================================
+           2. BIRTHDAY CAKE SECTION
+           ============================================================= -->
+      <section id="cakeSection" class="scrap-section cake-section" aria-labelledby="cakeHeading">
+        <div class="paper-sheet cake-card reveal-on-scroll">
+          <span class="washi-tape washi-peach washi-center-top" aria-hidden="true"></span>
+          <div class="section-corner-sticker sticker-star" aria-hidden="true">✦</div>
+          <div class="section-corner-sticker sticker-flower" aria-hidden="true">✿</div>
+
+          <h2 id="cakeHeading" class="section-title">Close Your Eyes &amp; Make a Wish</h2>
+          <p class="section-subtitle">Tap the button below to gently blow out your birthday candles.</p>
+
+          <div class="cake-stage" id="cakeStage" role="img" aria-label="Illustrated pastel layered birthday cake with five glowing candles">
+            <div class="cake-glow-backdrop" id="cakeGlowBackdrop" aria-hidden="true"></div>
+
+            <!-- SVG + CSS Interactive Layered Cake -->
+            <div class="cake-wrapper" id="cakeWrapper">
+              <!-- Candles Row -->
+              <div class="candles-row" id="candlesRow">
+                <div class="candle" data-candle="0" style="--candle-color: #f3cfd6; --stripe-color: #e4aeb9; --delay: 0s;">
+                  <div class="candle-flame-wrap">
+                    <span class="flame-halo"></span>
+                    <span class="flame-outer"></span>
+                    <span class="flame-inner"></span>
+                    <span class="smoke-puff"></span>
+                  </div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-body"></div>
+                </div>
+                <div class="candle candle-tall" data-candle="1" style="--candle-color: #ddd5ec; --stripe-color: #c2b4db; --delay: 0.14s;">
+                  <div class="candle-flame-wrap">
+                    <span class="flame-halo"></span>
+                    <span class="flame-outer"></span>
+                    <span class="flame-inner"></span>
+                    <span class="smoke-puff"></span>
+                  </div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-body"></div>
+                </div>
+                <div class="candle candle-center" data-candle="2" style="--candle-color: #fdf8f0; --stripe-color: #e8b8c4; --delay: 0.28s;">
+                  <div class="candle-flame-wrap">
+                    <span class="flame-halo"></span>
+                    <span class="flame-outer"></span>
+                    <span class="flame-inner"></span>
+                    <span class="smoke-puff"></span>
+                  </div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-body"></div>
+                </div>
+                <div class="candle candle-tall" data-candle="3" style="--candle-color: #d2dfd0; --stripe-color: #a9c0a6; --delay: 0.42s;">
+                  <div class="candle-flame-wrap">
+                    <span class="flame-halo"></span>
+                    <span class="flame-outer"></span>
+                    <span class="flame-inner"></span>
+                    <span class="smoke-puff"></span>
+                  </div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-body"></div>
+                </div>
+                <div class="candle" data-candle="4" style="--candle-color: #f7dcc8; --stripe-color: #e6ba98; --delay: 0.56s;">
+                  <div class="candle-flame-wrap">
+                    <span class="flame-halo"></span>
+                    <span class="flame-outer"></span>
+                    <span class="flame-inner"></span>
+                    <span class="smoke-puff"></span>
+                  </div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-body"></div>
+                </div>
+              </div>
+
+              <!-- Top Tier -->
+              <div class="cake-tier tier-top">
+                <div class="frosting-top">
+                  <span class="berry b1"></span>
+                  <span class="berry b2"></span>
+                  <span class="berry b3"></span>
+                  <span class="berry b4"></span>
+                </div>
+                <div class="frosting-drips drips-top">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="tier-sprinkles"></div>
+              </div>
+
+              <!-- Bottom Tier -->
+              <div class="cake-tier tier-bottom">
+                <div class="frosting-drips drips-bottom">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="ribbon-band"></div>
+                <div class="tier-pearls"></div>
+              </div>
+
+              <!-- Ceramic Cake Stand -->
+              <div class="cake-plate"></div>
+              <div class="cake-pedestal"></div>
+              <div class="cake-pedestal-base"></div>
+              <div class="cake-shadow"></div>
+            </div>
+          </div>
+
+          <div class="cake-controls">
+            <button type="button" id="makeWishBtn" class="btn btn-primary btn-wish">
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+                  <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>
+                </svg>
+              </span>
+              <span>Make a Wish</span>
+            </button>
+
+            <button type="button" id="relightBtn" class="btn btn-secondary" hidden>
+              <span>Relight Candles</span>
+            </button>
+          </div>
+
+          <!-- Revealed Wish Message -->
+          <div id="wishRevealCard" class="wish-reveal-card" aria-live="polite" hidden>
+            <div class="wish-seal" aria-hidden="true">♡</div>
+            <h3 class="wish-title">Your wish has been sent to the stars!</h3>
+            <p class="wish-message">
+              May this new chapter wrap you in gentle mornings, fearless adventures,
+              genuine peace, warm hugs, and the kind of joy that stays long after the confetti settles.
+              Happy Birthday, my dearest friend.
+            </p>
+            <p class="wish-footnote">— Always cheering for you</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           3. PHOTO GALLERY SECTION (UP TO 50 PHOTOS)
+           ============================================================= -->
+      <section id="gallerySection" class="scrap-section gallery-section" aria-labelledby="galleryHeading">
+        <div class="section-header reveal-on-scroll">
+          <div class="stamp-tag stamp-pink">Chapter 02 • Polaroids</div>
+          <h2 id="galleryHeading" class="section-title">Our Photo Gallery</h2>
+          <p class="section-subtitle">
+            Upload up to 50 cherished photographs. Add captions, open any Polaroid full-screen,
+            or enjoy a gentle slideshow — everything stays safely saved right in your browser.
+          </p>
+        </div>
+
+        <div class="gallery-toolbar paper-strip reveal-on-scroll">
+          <div class="gallery-meta">
+            <span class="photo-counter-pill" id="photoCounter" aria-live="polite">0 / 50 photos</span>
+            <div class="capacity-bar" aria-hidden="true">
+              <div class="capacity-fill" id="capacityFill"></div>
+            </div>
+          </div>
+
+          <div class="gallery-buttons">
+            <input type="file" id="photoUploadInput" accept="image/*" multiple hidden>
+            <button type="button" id="uploadPhotosBtn" class="btn btn-primary btn-sm edit-only">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Upload Photos</span>
+            </button>
+
+            <button type="button" id="startSlideshowBtn" class="btn btn-secondary btn-sm" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span>Slideshow</span>
+            </button>
+
+            <button type="button" id="galleryPrevBtn" class="btn btn-ghost btn-sm" disabled aria-label="Scroll to previous photos">
+              ‹ Prev
+            </button>
+            <button type="button" id="galleryNextBtn" class="btn btn-ghost btn-sm" disabled aria-label="Scroll to next photos">
+              Next ›
+            </button>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Zone (shown prominently when empty, compact when photos exist) -->
+        <div id="photoDropZone" class="photo-dropzone edit-only reveal-on-scroll" role="button" tabindex="0" aria-label="Click or drag and drop photos here to upload">
+          <div class="dropzone-inner">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="#9e828a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="10" width="36" height="30" rx="4" fill="#fdf8f0"/>
+                <circle cx="17" cy="20" r="3.5" fill="#f3cfd6"/>
+                <path d="M9 35l11-11 7 7 6-6 6 10"/>
+              </svg>
+            </div>
+            <p class="dropzone-title">Drop your favorite snapshots here</p>
+            <p class="dropzone-sub">or click to pick multiple photos (JPG, PNG, WebP • up to 50 photos • automatically optimized)</p>
+          </div>
+        </div>
+
+        <!-- Upload Progress Indicator -->
+        <div id="uploadProgressWrap" class="upload-progress-wrap" hidden aria-live="polite">
+          <span id="uploadProgressLabel">Optimizing photos…</span>
+          <div class="upload-progress-track">
+            <div id="uploadProgressBar" class="upload-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Empty State in Preview Mode -->
+        <div id="galleryPreviewEmpty" class="preview-empty-note" hidden>
+          No photographs have been added to the Polaroid wall yet. Exit Preview Mode to upload up to 50 memories!
+        </div>
+
+        <!-- Polaroid Scrapbook Grid -->
+        <div id="photoGrid" class="photo-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- =============================================================
+           4. MY LITTLE NOTES SECTION (STICKY NOTES)
+           ============================================================= -->
+      <section id="notesSection" class="scrap-section notes-section" aria-labelledby="notesHeading">
+        <div class="section-header reveal-on-scroll">
+          <div class="stamp-tag stamp-lavender">Chapter 03 • Sticky Notes</div>
+          <h2 id="notesHeading" class="section-title">My Little Notes</h2>
+          <p class="section-subtitle">
+            Little reminders of why you are so deeply loved. Click any note to edit it in place,
+            or pin a brand new note to the board.
+          </p>
+        </div>
+
+        <div class="notes-toolbar reveal-on-scroll edit-only">
+          <button type="button" id="openNoteModalBtn" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Add a Little Note</span>
+          </button>
+          <span class="notes-count-label" id="notesCountLabel">8 notes pinned</span>
+        </div>
+
+        <div id="notesBoard" class="notes-board" aria-live="polite"></div>
+      </section>
+
+      <!-- =============================================================
+           5. OUR MEMORY LANE (TIMELINE)
+           ============================================================= -->
+      <section id="memorySection" class="scrap-section memory-section" aria-labelledby="memoryHeading">
+        <div class="section-header reveal-on-scroll">
+          <div class="stamp-tag stamp-sage">Chapter 04 • Timeline</div>
+          <h2 id="memoryHeading" class="section-title">Our Memory Lane</h2>
+          <p class="section-subtitle">
+            A handwritten trail of the days that shaped us — edit any memory, add optional dates,
+            and tuck a photograph inside each card.
+          </p>
+        </div>
+
+        <div class="memory-toolbar reveal-on-scroll edit-only">
+          <button type="button" id="addMemoryBtn" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span>Add a Memory</span>
+          </button>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-spine" aria-hidden="true"></div>
+          <div id="memoryTimeline" class="memory-timeline" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           7. FINAL SURPRISE LETTER (ANIMATED ENVELOPE)
+           ============================================================= -->
+      <section id="letterSection" class="scrap-section letter-section" aria-labelledby="letterHeading">
+        <div class="section-header reveal-on-scroll">
+          <div class="stamp-tag stamp-peach">Chapter 05 • Sealed With Love</div>
+          <h2 id="letterHeading" class="section-title">A Final Letter For You</h2>
+          <p class="section-subtitle">Tap the wax-sealed envelope to open your birthday letter.</p>
+        </div>
+
+        <div class="envelope-stage reveal-on-scroll" id="envelopeStage">
+          <!-- Floating Hearts Layer when Opened -->
+          <div id="letterHeartsLayer" class="letter-hearts-layer" aria-hidden="true"></div>
+
+          <!-- Interactive 3D Envelope -->
+          <div class="envelope-scene" id="envelopeScene">
+            <button type="button" id="envelopeTrigger" class="envelope-box" aria-expanded="false" aria-controls="letterPaper" aria-label="Open birthday surprise envelope">
+              <span class="envelope-back"></span>
+              <span class="envelope-letter-peek">
+                <span class="peek-line">For You ♡</span>
+              </span>
+              <span class="envelope-pocket-left"></span>
+              <span class="envelope-pocket-right"></span>
+              <span class="envelope-pocket-bottom"></span>
+              <span class="envelope-flap"></span>
+              <span class="envelope-wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="24" height="24">
+                  <path d="M16 26C16 26 6 19.5 6 12C6 8.7 8.7 6 12 6C14 6 15.6 7 16 8.6C16.4 7 18 6 20 6C23.3 6 26 8.7 26 12C26 19.5 16 26 16 26Z" fill="#fdf8f0"/>
+                </svg>
+              </span>
+              <span class="envelope-address">
+                <small>To: My Dearest Friend</small>
+                <span>Open Me</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="envelope-helper-controls">
+            <button type="button" id="toggleEnvelopeBtn" class="btn btn-secondary btn-sm">
+              <span>Open Envelope</span>
+            </button>
+          </div>
+
+          <!-- Revealed Editable Letter Paper -->
+          <article id="letterPaper" class="letter-paper" hidden aria-label="Birthday letter">
+            <span class="washi-tape washi-pink washi-top-left" aria-hidden="true"></span>
+            <span class="washi-tape washi-lavender washi-top-right" aria-hidden="true"></span>
+
+            <div class="letter-header">
+              <span class="letter-date-label">A Letter Kept Inside</span>
+              <button type="button" id="closeLetterBtn" class="letter-fold-btn" aria-label="Fold letter back into envelope">
+                Fold Envelope ✕
+              </button>
+            </div>
+
+            <h3 id="letterGreeting" class="letter-greeting editable-inline" contenteditable="true" spellcheck="true" data-placeholder="My dearest friend,">My dearest friend,</h3>
+
+            <div id="letterBody" class="letter-body editable-inline" contenteditable="true" spellcheck="true" data-placeholder="Write your heartfelt birthday letter here...">Thank you for being the calm on my loud days, the biggest laugh in my quiet ones, and the kind of rare friendship that feels like coming home. Watching you grow, chase the things you care about, and still stay so deeply gentle with everyone around you is one of my favorite privileges in life.
+
+Today is all about celebrating every little spark that makes you, you — your terrible late-night jokes, your honest advice, your stubborn warmth, and the magic you carry into every room without even trying.
+
+I am endlessly grateful that our paths crossed and that I get to keep collecting stories beside you.</div>
+
+            <blockquote class="letter-promise">
+              “No matter how many birthdays pass, I hope we always create beautiful memories together.”
+            </blockquote>
+
+            <div class="letter-signoff-row">
+              <span class="letter-closing-word">With all my love,</span>
+              <span id="letterSignature" class="letter-signature editable-inline" contenteditable="true" spellcheck="false" data-placeholder="Your Best Friend">Always your best friend ♡</span>
+            </div>
+
+            <p class="letter-autosave-hint edit-only">Click any part of this letter to personalize it — changes save automatically.</p>
+
+            <div class="letter-celebrate-wrap">
+              <button type="button" id="finalCelebrateBtn" class="btn btn-primary btn-celebrate">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5.8 11.3 2 22l10.7-3.79"/>
+                  <path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"/>
+                  <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/>
+                  <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"/>
+                  <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7"/>
+                </svg>
+                <span>Celebrate Our Friendship!</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =============================================================
+           DOWNLOAD MY BIRTHDAY VIDEO
+           ============================================================= -->
+      <section id="videoSection" class="scrap-section video-section" aria-labelledby="videoHeading">
+        <div class="paper-sheet video-card reveal-on-scroll">
+          <span class="washi-tape washi-sage washi-top-left" aria-hidden="true"></span>
+          <span class="washi-tape washi-peach washi-top-right" aria-hidden="true"></span>
+
+          <div class="stamp-tag stamp-lavender">Save As Video</div>
+          <h2 id="videoHeading" class="section-title">Download My Birthday Video</h2>
+          <p class="section-subtitle video-subtitle">
+            Turn your finished scrapbook — welcome cover, birthday cake wish, every uncropped photograph,
+            captions, notes, memories, heartfelt letter, and selected background song — into a keepsake video.
+          </p>
+
+          <div class="video-actions">
+            <button type="button" id="downloadVideoBtn" class="btn btn-primary video-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="15" height="16" rx="2"/>
+                <polygon points="17 9 22 6 22 18 17 15 17 9"/>
+              </svg>
+              <span>Download My Birthday Video</span>
+            </button>
+
+            <button type="button" id="cancelVideoBtn" class="btn btn-secondary video-btn" hidden>
+              <span>Cancel</span>
+            </button>
+          </div>
+
+          <div id="videoProgressWrap" class="video-progress-wrap" aria-live="polite" hidden>
+            <div class="video-progress-meta">
+              <span id="videoProgressLabel">Preparing video…</span>
+              <span id="videoProgressPercent">0%</span>
+            </div>
+            <div class="video-progress-track">
+              <div id="videoProgressBar" class="video-progress-bar"></div>
+            </div>
+          </div>
+
+          <p id="videoStatusText" class="video-status" aria-live="polite" hidden></p>
+          <p class="video-footnote">Exports in 1280×720 HD (MP4 when supported by your browser, or WebM fallback). Please keep this tab open while recording completes.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-note">Crafted with love as a handmade digital birthday scrapbook ♡</p>
+        <p class="footer-sub">All photographs, custom music, notes, memories &amp; letters stay privately saved inside your browser.</p>
+      </div>
+    </footer>
+
+    <!-- =================================================================
+         6. BACKGROUND MUSIC PLAYER (CUSTOM SONG ONLY — NO FORCED AUDIO)
+         ================================================================= -->
+    <aside id="musicWidget" class="music-widget" aria-label="Custom background music player">
+      <audio id="bgAudio" preload="metadata"></audio>
+      <input type="file" id="musicUploadInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
+
+      <!-- Collapsed Floating Toggle Pill -->
+      <button type="button" id="musicToggleFab" class="music-fab" aria-expanded="false" aria-controls="musicDrawer" title="Open music player">
+        <span class="vinyl-disc" id="vinylDisc" aria-hidden="true"></span>
+        <span class="music-fab-label" id="musicFabLabel">Add Your Song</span>
+      </button>
+
+      <!-- Expanded Player Card -->
+      <div id="musicDrawer" class="music-drawer" hidden>
+        <div class="music-drawer-header">
+          <div class="music-track-info">
+            <span class="music-kicker">Your Soundtrack</span>
+            <p class="music-title" id="musicTitle">No song selected yet</p>
+          </div>
+          <button type="button" id="musicMinimizeBtn" class="music-icon-btn" aria-label="Minimize music player" title="Minimize">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="music-progress-row">
+          <span id="musicCurrentTime" class="music-time">0:00</span>
+          <input type="range" id="musicProgressBar" class="music-slider" min="0" max="100" step="0.1" value="0" aria-label="Audio playback progress" disabled>
+          <span id="musicDuration" class="music-time">0:00</span>
+        </div>
+
+        <!-- Playback & Upload Controls -->
+        <div class="music-controls-row">
+          <button type="button" id="musicPlayPauseBtn" class="music-play-btn" aria-label="Play music" disabled>
+            <svg id="playIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+
+          <div class="music-volume-group">
+            <button type="button" id="musicMuteBtn" class="music-icon-btn" aria-label="Mute audio" title="Mute / Unmute">
+              <svg id="volOnIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <svg id="volOffIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </button>
+            <input type="range" id="musicVolumeSlider" class="music-slider volume-slider" min="0" max="1" step="0.01" value="0.75" aria-label="Audio volume">
+          </div>
+
+          <button type="button" id="musicUploadBtn" class="btn btn-secondary btn-xs">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+            <span id="musicUploadBtnLabel">Choose Song</span>
+          </button>
+        </div>
+
+        <p class="music-helper-text" id="musicHelperText">Select any MP3, WAV, OGG, or M4A file from your device. Never autoplays without your tap.</p>
+      </div>
+    </aside>
+
+    <!-- Back To Top Button -->
+    <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =================================================================
+       MODALS & LIGHTBOX
+       ================================================================= -->
+
+  <!-- Full-Screen Photo Lightbox & Slideshow Modal -->
+  <div id="lightboxModal" class="modal-backdrop lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Full screen photo viewer" hidden>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span id="lightboxCounter" class="lightbox-counter">1 / 1</span>
+        <div class="lightbox-actions">
+          <button type="button" id="lightboxSlideshowToggle" class="lightbox-ctrl-btn" aria-pressed="false">
+            <span id="lightboxSlideshowLabel">Play Slideshow</span>
+          </button>
+          <button type="button" id="lightboxDeleteBtn" class="lightbox-ctrl-btn danger-hover edit-only" title="Delete this photo">
+            Delete
+          </button>
+          <button type="button" id="lightboxCloseBtn" class="lightbox-close-btn" aria-label="Close photo viewer">✕</button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" id="lightboxPrevBtn" class="lightbox-nav-btn prev" aria-label="Previous photo">‹</button>
+        <figure class="lightbox-figure">
+          <div class="lightbox-img-frame">
+            <img id="lightboxImage" src="" alt="Scrapbook photograph">
+          </div>
+          <figcaption class="lightbox-caption-wrap">
+            <input type="text" id="lightboxCaptionInput" class="lightbox-caption-input" placeholder="Add a caption for this memory…" maxlength="140" aria-label="Edit photo caption">
+          </figcaption>
+        </figure>
+        <button type="button" id="lightboxNextBtn" class="lightbox-nav-btn next" aria-label="Next photo">›</button>
+      </div>
+
+      <div class="slideshow-progress-track" id="slideshowProgressWrap" hidden aria-hidden="true">
+        <div class="slideshow-progress-fill" id="slideshowProgressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Note Modal -->
+  <div id="noteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle" hidden>
+    <div class="modal-card paper-modal">
+      <div class="modal-header">
+        <h3 id="noteModalTitle" class="modal-title">Pin a New Sticky Note</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="noteModal" aria-label="Close">✕</button>
+      </div>
+      <form id="noteForm" class="modal-form">
+        <label class="form-label" for="newNoteText">Your heartfelt message</label>
+        <textarea id="newNoteText" class="form-textarea" rows="4" maxlength="320" placeholder="Write a little reminder, inside joke, or birthday wish…" required></textarea>
+
+        <span class="form-label">Choose a pastel paper color</span>
+        <div class="color-swatches" id="noteColorSwatches" role="radiogroup" aria-label="Sticky note color">
+          <label class="swatch" style="--sw: #f7dbe1;"><input type="radio" name="noteColor" value="pink" checked><span>Pink</span></label>
+          <label class="swatch" style="--sw: #fdf5e4;"><input type="radio" name="noteColor" value="cream"><span>Cream</span></label>
+          <label class="swatch" style="--sw: #e5def2;"><input type="radio" name="noteColor" value="lavender"><span>Lavender</span></label>
+          <label class="swatch" style="--sw: #fae3d2;"><input type="radio" name="noteColor" value="peach"><span>Peach</span></label>
+          <label class="swatch" style="--sw: #dbe7d9;"><input type="radio" name="noteColor" value="sage"><span>Sage</span></label>
+          <label class="swatch" style="--sw: #efe5d6;"><input type="radio" name="noteColor" value="beige"><span>Beige</span></label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="noteModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Pin Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Memory Modal -->
+  <div id="memoryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="memoryModalTitle" hidden>
+    <div class="modal-card paper-modal">
+      <div class="modal-header">
+        <h3 id="memoryModalTitle" class="modal-title">Add a Memory</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="memoryModal" aria-label="Close">✕</button>
+      </div>
+      <form id="memoryForm" class="modal-form">
+        <input type="hidden" id="memoryEditId" value="">
+
+        <label class="form-label" for="memoryTitleInput">Memory Title</label>
+        <input type="text" id="memoryTitleInput" class="form-input" maxlength="90" placeholder="e.g., Sunset coffee & endless laughter" required>
+
+        <label class="form-label" for="memoryDateInput">Date (Optional)</label>
+        <input type="text" id="memoryDateInput" class="form-input" maxlength="40" placeholder="e.g., March 2024 or Summer Weekend">
+
+        <label class="form-label" for="memoryDescInput">What happened?</label>
+        <textarea id="memoryDescInput" class="form-textarea" rows="4" maxlength="500" placeholder="Write the story you never want to forget…" required></textarea>
+
+        <span class="form-label">Memory Photograph (Optional)</span>
+        <div class="memory-photo-picker">
+          <input type="file" id="memoryPhotoInput" accept="image/*" hidden>
+          <button type="button" id="memoryPickPhotoBtn" class="btn btn-secondary btn-sm">Choose Photo</button>
+          <button type="button" id="memoryClearPhotoBtn" class="btn btn-ghost btn-sm" hidden>Remove Photo</button>
+        </div>
+        <div id="memoryPhotoPreviewWrap" class="memory-photo-preview-wrap" hidden>
+          <img id="memoryPhotoPreview" src="" alt="Selected memory preview">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="memoryModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="memorySaveBtn">Save Memory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reusable Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" hidden>
+    <div class="modal-card paper-modal modal-compact">
+      <h3 id="confirmTitle" class="modal-title">Are you sure?</h3>
+      <p id="confirmMessage" class="confirm-message"></p>
+      <div class="modal-footer">
+        <button type="button" id="confirmCancelBtn" class="btn btn-ghost btn-sm">Cancel</button>
+        <button type="button" id="confirmAcceptBtn" class="btn btn-danger btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Scripts (ordered cleanly, works on both localhost, GitHub Pages & file://) -->
+  <script src="./storage.js"></script>
+  <script src="./effects.js"></script>
+  <script src="./cake.js"></script>
+  <script src="./gallery.js"></script>
+  <script src="./notes.js"></script>
+  <script src="./timeline.js"></script>
+  <script src="./music.js"></script>
+  <script src="./letter.js"></script>
+  <script src="./video-export.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
